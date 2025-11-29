@@ -1,0 +1,22 @@
+# @package model
+
+_target_: normalizing_flows.models.Glow
+
+# Model architecture
+input_dim: 3072  # 32x32x3 for CIFAR-10
+hidden_dim: 512
+num_scales: 3
+num_steps_per_scale: 4
+num_channels: 3
+
+# Coupling layer settings
+coupling_type: "affine"  # affine, additive
+use_1x1_conv: true
+use_actnorm: true
+
+# Activation functions
+activation: "relu"  # relu, gelu, swish
+
+# Initialization
+init_scale: 0.1
+init_bias: 0.0

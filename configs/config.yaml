@@ -1,0 +1,28 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - model: realnvp
+  - data: cifar10
+  - training: default
+  - evaluation: default
+
+# Experiment settings
+experiment_name: "normalizing_flows_experiment"
+seed: 42
+device: "auto"  # auto, cpu, cuda, mps
+
+# Paths
+data_dir: "data"
+checkpoint_dir: "assets/checkpoints"
+log_dir: "logs"
+sample_dir: "assets/samples"
+
+# Logging
+logger: "tensorboard"  # tensorboard, wandb, none
+log_every_n_steps: 100
+save_every_n_epochs: 10
+
+# Reproducibility
+deterministic: true
+benchmark: false

@@ -1,0 +1,21 @@
+# @package model
+
+_target_: normalizing_flows.models.RealNVP
+
+# Model architecture
+input_dim: 3072  # 32x32x3 for CIFAR-10
+hidden_dim: 512
+num_layers: 8
+num_blocks_per_layer: 2
+
+# Coupling layer settings
+mask_type: "checkerboard"  # checkerboard, channel
+use_batch_norm: true
+use_residual: true
+
+# Activation functions
+activation: "relu"  # relu, gelu, swish
+
+# Initialization
+init_scale: 0.1
+init_bias: 0.0

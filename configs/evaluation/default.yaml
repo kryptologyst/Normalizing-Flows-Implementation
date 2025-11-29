@@ -1,0 +1,31 @@
+# @package evaluation
+
+# Evaluation metrics
+metrics:
+  - "fid"
+  - "is"
+  - "bits_per_dim"
+  - "lpips"
+
+# FID settings
+fid:
+  batch_size: 64
+  num_samples: 10000
+  feature_extractor: "inception_v3"
+
+# Inception Score settings
+is:
+  batch_size: 64
+  num_samples: 10000
+  splits: 10
+
+# LPIPS settings
+lpips:
+  net: "alex"  # alex, vgg, squeezenet
+  batch_size: 64
+
+# Sampling settings
+num_samples: 1000
+sample_batch_size: 64
+save_samples: true
+sample_grid_size: 8
